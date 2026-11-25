@@ -1,0 +1,61 @@
+===== BEGIN MORSE PAPER CERTIFICATE =====
+Run completed 2026-11-24 20:25:05 (local time)
+MATLAB 23.2.0.2391609 (R2023b) Update 2 (release 2023b), MACA64
+INTLAB version: 13
+Elapsed time: 0.24 minutes
+
+Newton validation (section 4.1)
+Real center z_bar = 16.336360859301632 (exact binary64 hex 4030561bbeca5adf)
+Disk for K'' evaluation: r_star = 1e-4
+Panel tolerances for K, K', K'': 1e-16, 1e-06, 1e-07
+K(z_bar) in [-1.7084089493830714e-15, 7.7799411153018984e-15]
+K'(z_bar) in [-2.4016494718212046e-03, -2.3984350604876405e-03]
+sup |K''| on the r_star disk <= 3.5773601677210317e-04
+Y <= 3.2437572496632833e-12
+Z <= 1.4915393068819208e-01
+1 - 4*Y*Z >= 9.9999999999806455e-01
+Strict test radius d = 5.0000001621878625e-05 (exact binary64 hex 3f0a36e2f960688c)
+p(d) = Y + Z*d^2 - d <= -4.9999625493270453e-05
+Distance |r0 - z_bar| <= 3.2437572496648532e-12
+Certified uniqueness radius >= 9.9999999999999978e-05
+Contraction factor on uniqueness disk <= 1.4915393068819206e-05
+Z*r_star <= 1.4915393068819208e-05
+
+Saddle and constants (Lemma 2.1 and Theorem 1.1)
+Panel tolerance for G and K' on saddle interval: 1e-15
+r0 in [1.6336360859298384e+01, 1.6336360859304879e+01]
+G(r0) in [2.8197749547343737e-01, 2.8197749547356438e-01]
+K'(r0) in [-2.4000522910081899e-03, -2.4000522908398476e-03]
+omega in [5.2101585203622055e-04, 5.2101585207320691e-04]
+rho in [7.6986714192881478e-01, 7.6986714192981442e-01]
+C in [1.8970764582530271e+00, 1.8970764583203641e+00]
+
+Consequences (Corollaries 1.1-1.2, Theorem 1.2 and Remarks 1-2)
+4*rho in [3.0794685677152591e+00, 3.0794685677192573e+00]
+4*rho/e^2 in [4.1676075082999053e-01, 4.1676075083053188e-01]
+4*sqrt(pi)*C in [1.3449921895571096e+01, 1.3449921896048510e+01]
+a = log(4*rho)-2 in [-8.7524296085135533e-01, -8.7524296085005682e-01]
+c = log(4*sqrt(pi)*C) in [2.5989732990102503e+00, 2.5989732990457473e+00]
+r0*sqrt(rho) in [1.4333861712555118e+01, 1.4333861712570128e+01]
+r0^2*rho (strictly below 225) <= 2.0545959159508377e+02
+100*rho (strictly below 77) <= 7.6986714192981452e+01
+
+Local contour (Lemma 2.3, Algorithm 2)
+alpha = 0.2; angular panels = 100; panel quadrature tolerance = 1e-05
+inf |G| on local arc >= 2.8177646675968593e-01
+m = min_j inf D_j (lower bound for angular u'') >= 9.2514881998312839e-03
+
+Nonlocal contour (Lemma 2.3, Algorithm 3)
+Initial panels per piece = 128; panel quadrature tolerance = 1e-06
+End angle acos(-1/r0) in [1.6320477629106185e+00, 1.6320477629106436e+00]
+Upper chord endpoint height sqrt(r0^2-1) in [1.6305725562673256e+01, 1.6305725562679772e+01]
+M0 (saddle modulus lower bound) >= 7.6986714192881478e-01
+U_arc (upper arc modulus bound) <= 7.6982459114237656e-01
+U_vert (upper chord modulus bound) <= 6.5571077018565738e-01
+M0 - U_arc >= 4.2550786438444448e-05
+M0 - U_vert >= 1.1415637174315761e-01
+Piece       tested   bisected   accepted parameter panels
+Outer arc      152         12        140
+Chord          128          0        128
+All interval validations succeeded.
+===== END MORSE PAPER CERTIFICATE =====
