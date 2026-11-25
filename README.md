@@ -4,6 +4,8 @@
 
 Research code and computational certificate accompanying the paper of the same title.
 
+[Project website](https://j-mireles-james.github.io/Arnold-Conjecture-Morse-Enumeration/) (GitHub Pages; source in [`docs/`](docs/)).
+
 [MATLAB implementation](MatLab/) · [Reproduction instructions](MatLab/README.md) · [Proof certificate](Certificate/proof_certificate.txt) · [License](LICENSE)
 
 ## The enumeration problem
@@ -106,6 +108,7 @@ The certificate is a record of a computation, not a substitute for running the p
 .
 ├── README.md
 ├── LICENSE
+├── docs/                    # Project website
 ├── Certificate/
 │   └── proof_certificate.txt
 └── MatLab/

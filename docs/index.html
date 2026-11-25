@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Asymptotic enumeration of Morse functions on the 2-sphere, resolving Arnold's conjecture using analytic combinatorics and computer-assisted proof.">
+<link rel="canonical" href="https://j-mireles-james.github.io/Arnold-Conjecture-Morse-Enumeration/">
+<link rel="stylesheet" href="assets/site.css">
+<title>Morse Enumeration — Arnold's Conjecture</title>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+<a href="#top" class="identity"><strong>Morse Enumeration</strong><small>A research project</small></a>
+<nav aria-label="Main navigation"><a href="#results">Main result</a><a href="#proof">Reproducibility</a><a href="#citation">Citation</a><a href="https://github.com/J-mireles-james/Arnold-Conjecture-Morse-Enumeration">GitHub ↗</a></nav>
+</div></header>
+<main id="main">
+<section id="top" class="container hero">
+<p class="eyebrow">Enumerative topology · Analytic combinatorics · Validated numerics</p>
+<h1>Asymptotic Enumeration of<br class="desktop-break"> Morse Functions on the 2-Sphere</h1>
+<p class="authors">Bishal Dhakal · Michael Epstein · Erik Lundberg · J.D. Mireles-James</p>
+<div class="hero-grid"><div>
+<p>How many geometrically distinct excellent Morse functions are there on the sphere with a prescribed number of critical points? We obtain precise asymptotics, settling a problem of V. I. Arnold and answering questions of L. Nicolaescu.</p>
+<p>The proof combines classical complex analysis and analytic combinatorics with rigorous numerical analysis.</p>
+<div class="buttons"><a class="button primary" href="https://github.com/J-mireles-james/Arnold-Conjecture-Morse-Enumeration/tree/main/MatLab">MATLAB code ↗</a><a class="button" href="https://github.com/J-mireles-james/Arnold-Conjecture-Morse-Enumeration/blob/main/Certificate/proof_certificate.txt">Proof certificate ↗</a></div>
+</div><figure><img src="assets/morse-tree.svg" width="900" height="580" alt="Height function on a deformed sphere with eight labeled critical points and its associated Morse tree."><figcaption>Adapted from Figure 1 of the manuscript.</figcaption></figure></div>
+</section>
+<section class="container section" id="results">
+<div class="banner"><p class="eyebrow">01 / The enumeration problem</p><h2>Main result</h2></div>
+<p>Let <i>g</i>(<i>n</i>) denote the number of geometric equivalence classes of excellent Morse functions on the 2-sphere with <i>n</i> saddle points, equivalently 2<i>n</i> + 2 critical points. As <i>n</i> → ∞,</p>
+<div class="theorem">
+<div class="equation"><math display="block" aria-label="g of n equals C times factorial of 2n plus 1 times rho to the n divided by n to the three halves, times 1 plus big O of n inverse"><mrow><mi>g</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mi>C</mi><mfrac><mrow><mo>(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>!</mo><msup><mi>ρ</mi><mi>n</mi></msup></mrow><msup><mi>n</mi><mfrac><mn>3</mn><mn>2</mn></mfrac></msup></mfrac><mo>(</mo><mn>1</mn><mo>+</mo><mi>O</mi><mo>(</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>)</mo><mo>)</mo></mrow></math></div>
+<p class="constants">ρ ≈ 0.7698671419 &nbsp; · &nbsp; <i>C</i> ≈ 1.8970764583</p>
+<div class="rule"></div><h3>Arnold's conjectured limit</h3>
+<div class="equation"><math display="block" aria-label="Limit as n tends to infinity of g of n over n squared g of n minus one equals four rho, approximately 3.0794685677"><mrow><munder><mi>lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mi>g</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mrow><msup><mi>n</mi><mn>2</mn></msup><mi>g</mi><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>=</mo><mn>4</mn><mi>ρ</mi><mo>≈</mo><mn>3.0794685677</mn></mrow></math></div>
+<p class="note">The limit exists and is positive, but differs from Arnold's speculative value of 9/4.</p></div>
+<div class="result-grid"><div><h3>Superexponential growth</h3><p>The geometric equivalence classes are in bijection with labeled Morse trees. The first terms already illustrate the rapid growth of the sequence.</p><p>The asymptotic formula also resolves Nicolaescu's conjecture on its form.</p></div><div class="table-wrap"><table><caption>Selected values from Table 1</caption><thead><tr><th scope="col"><i>n</i></th><th scope="col"><i>g</i>(<i>n</i>)</th></tr></thead><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>19</td></tr><tr><td>3</td><td>428</td></tr><tr><td>4</td><td>17746</td></tr><tr><td>5</td><td>1178792</td></tr><tr><td>6</td><td>114892114</td></tr><tr><td>7</td><td>15465685088</td></tr><tr><td>8</td><td>2750970320776</td></tr><tr><td>9</td><td>625218940868432</td></tr><tr><td>10</td><td>176816078759177584</td></tr></tbody></table></div></div>
+</section>
+<section class="container section" id="proof"><div class="banner"><p class="eyebrow">02 / Computer-assisted proof</p><h2>Reproducibility</h2></div>
+<div class="result-grid"><div><p>We use Nicolaescu's generating function, Lagrange inversion, Cauchy's coefficient formula and the saddle-point method. The interval computations validate the saddle and the strict contour inequalities through adaptive Birkhoff–Young quadrature and automatic differentiation.</p><p>The three MATLAB files require <a href="https://www.tuhh.de/ti3/rump/intlab/">INTLAB</a>. The reference computation used MATLAB R2023b Update 2 and INTLAB 13 on Apple silicon, taking approximately 14 seconds.</p><div class="buttons"><a class="button primary" href="https://github.com/J-mireles-james/Arnold-Conjecture-Morse-Enumeration/blob/main/MatLab/README.md">Reproduction guide ↗</a><a class="button" href="https://github.com/J-mireles-james/Arnold-Conjecture-Morse-Enumeration/blob/main/Certificate/proof_certificate.txt">Full certificate ↗</a></div></div>
+<div class="code-card"><div class="code-head">MATLAB / Run the proof</div><pre><code>% Initialize INTLAB and open MatLab/
+run_MorsePaperCertificate
+
+% Expected successful final message:
+All interval validations succeeded.</code></pre><p class="code-foot">Reference certificate: November 24, 2026</p></div></div>
+</section>
+<section class="container section" id="citation"><div class="banner"><p class="eyebrow">03 / Manuscript</p><h2>Citation</h2></div>
+<p class="citation">Bishal Dhakal, Michael Epstein, Erik Lundberg, and J.D. Mireles-James. <em>Asymptotic Enumeration of Morse Functions on the 2-Sphere.</em> 2026.</p>
+<p class="note">The preprint link will be added when available. The source code is distributed under the <a href="https://github.com/J-mireles-james/Arnold-Conjecture-Morse-Enumeration/blob/main/LICENSE">MIT License</a>; INTLAB is a separately licensed dependency.</p></section>
+</main>
+<footer><div class="container footer-inner"><div><strong>Morse Enumeration</strong><p>Research project · November 2026</p></div><div><a href="#top">Back to top ↑</a><a href="https://github.com/J-mireles-james/Arnold-Conjecture-Morse-Enumeration">GitHub ↗</a></div></div></footer>
+</body>
+</html>
