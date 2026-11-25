@@ -1,0 +1,21 @@
+# MATLAB temporary and backup files
+*.asv
+*.m~
+*.autosave
+
+# MATLAB crash reports and generated build files
+matlab_crash_dump.*
+octave-workspace
+*.mex*
+slprj/
+codegen/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+
+# Editor temporary files
+*~
+*.swp
+
+# Keep computational certificates, logs, saved data, and figures trackable.
