@@ -1,0 +1,27 @@
+{
+  "name": "Morse enumeration — MATLAB R2023b",
+  "image": "docker.io/mathworks/matlab:r2023b",
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install --no-install-recommends -y git",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "MathWorks.language-matlab"
+      ],
+      "settings": {
+        "MATLAB.signIn": true
+      }
+    }
+  },
+  "forwardPorts": [
+    8888
+  ],
+  "portsAttributes": {
+    "8888": {
+      "label": "MATLAB browser desktop",
+      "onAutoForward": "notify"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4
+  }
+}
