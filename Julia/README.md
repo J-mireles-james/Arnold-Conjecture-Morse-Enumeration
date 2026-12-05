@@ -48,3 +48,7 @@ The Julia implementation was developed entirely using generative AI (OpenAI's Ch
 The original MATLAB/INTLAB implementation remains the reference for the numerical bounds reported in the manuscript. The Julia implementations verify the required qualitative inequalities independently, but some of their enclosures are wider than those printed in the paper.
 
 The pinned project and all four successful certificates are preserved exactly as tested.
+
+## Live progress and result comparison
+
+The driver reports major computational milestones and stage/cumulative timings. In `both` mode it preserves separate complete transcripts, streams milestone messages to the original terminal, and writes `comparison.tsv` in the new certificate directory. The final comparison includes outward-rounded bounds, approximate enclosure widths, panel counts, proof timings and backend status. The Jupyter notebook displays the same comparison as an HTML table. Failed backends have no certified result column values. The reporting-only helper `proof_reporting.jl` does not enter any mathematical validation criterion. The original archived certificates are unchanged.
