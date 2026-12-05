@@ -6,7 +6,7 @@ Research code and computational certificate accompanying the paper of the same t
 
 [Project website](https://j-mireles-james.github.io/Arnold-Conjecture-Morse-Enumeration/) (GitHub Pages; source in [`docs/`](docs/)).
 
-[Manuscript (PDF)](docs/paper/morse_enumeration_finalDraft2.pdf) · [Run Julia in Codespaces](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration) · [Julia source and guide](Julia/) · [Julia certificates](Verification/Certificates/) · [MATLAB source and guide](MatLab/) · [Original certificate](Certificate/proof_certificate.txt) · [License](LICENSE)
+[Manuscript (PDF)](docs/paper/morse_enumeration_finalDraft2.pdf) · [Launch Jupyter proof notebook](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration?quickstart=1&devcontainer_path=.devcontainer%2Fdevcontainer.json) · [Julia source and guide](Julia/) · [Julia certificates](Verification/Certificates/) · [MATLAB source and guide](MatLab/) · [Original certificate](Certificate/proof_certificate.txt) · [License](LICENSE)
 
 ## The enumeration problem
 
@@ -82,6 +82,8 @@ The computer-assisted component uses interval arithmetic to validate the saddle 
 ### Julia (supplemental open-source implementation)
 
 The Julia translation uses two established interval arithmetic libraries: [IntervalArithmetic.jl](https://juliaintervals.github.io/IntervalArithmetic.jl/stable/) and [Arb through Arblib.jl](https://kalmarek.github.io/Arblib.jl/stable/). All four tested arithmetic configurations completed the full validation. The enclosure widths differ from the MATLAB/INTLAB reference; the numerical witnesses printed in the manuscript are unchanged.
+
+[Launch Jupyter proof notebook](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration?quickstart=1&devcontainer_path=.devcontainer%2Fdevcontainer.json) — the Julia Codespace is configured to open `Julia/Run_Morse_Proof.ipynb` automatically. Select **Run All** (Python 3 kernel if prompted). Python is only a launcher for the existing Julia driver; the pinned Julia environment and proof algorithms are unchanged. If the notebook opens as JSON, right-click its tab, select **Reopen Editor With… → Jupyter Notebook**, and then run all cells. The cloud notebook launch has not yet been tested.
 
 From the repository root, using Julia 1.13.4:
 
