@@ -26,7 +26,7 @@ include("interval_backend.jl")
 include("defineFunctions_ArnoldProblem_vectorized_intval.jl")
 include("compute_Kz_intval.jl")
 
-function run_MorsePaperCertificate(R, backend, bits)
+function run_MorsePaperCertificate(R, backend, bits; progress=stdout)
     println("Running the Morse paper certificate driver.")
     println("Julia $VERSION, $(Sys.MACHINE), $(Sys.KERNEL); Julia threads = $(Threads.nthreads())")
     println("IntervalArithmetic.jl $(Base.pkgversion(IA)); Arblib.jl $(Base.pkgversion(Arblib))")
@@ -64,6 +64,17 @@ function run_MorsePaperCertificate(R, backend, bits)
     Qfun(x,z) = oneI .+ (two .* x .- x .^ 2) .* z .+ (x .^ 4 .* z .^ 2) ./ four
 
     proofClock = time_ns()
+    stageClock = proofClock
+    function milestone(label)
+        now = time_ns()
+        @printf("[PASS] %s | stage %.3f s | cumulative %.3f s\n", label, (now-stageClock)/1e9, (now-proofClock)/1e9)
+        flush(stdout)
+        if progress !== stdout
+            @printf(progress,"[PASS] %s | %s | stage %.3f s | cumulative %.3f s\n", backend,label,(now-stageClock)/1e9,(now-proofClock)/1e9)
+            flush(progress)
+        end
+        stageClock = now
+    end
     stats = (calls=Ref(0),accepted=Ref(0),bisected=Ref(0),
              branch_failures=Ref(0),batches=Ref(0),refinement_failures=Ref(0))
     tolK = int("1e-16")
@@ -108,6 +119,8 @@ function run_MorsePaperCertificate(R, backend, bits)
     isfinite(floatResidual) && abs(floatResidual) <= 1e-11 ||
         error("Preliminary Newton solve is insufficiently accurate.")
 
+    milestone("Preliminary Newton approximation (NONRIGOROUS)")
+
     # The Float64 center is treated as an exact, representable input.
     @printf("Exact Newton center: binary64 hex %016x\n",reinterpret(UInt64,z))
     z_bar = int(z)
@@ -131,6 +144,8 @@ function run_MorsePaperCertificate(R, backend, bits)
     paper_interval("K(z_bar)",real(Kz_int))
     paper_interval("K'(z_bar)",real(DKz_int))
     paper_bound(R,"sup |K''| on the r_star disk",modulus_upper(D2Kz_int),1)
+
+    milestone("Rigorous quadrature of K, K′ and K″")
 
     # ======================================================================
     # PART 3: NEWTON–KANTOROVICH VALIDATION
@@ -173,6 +188,8 @@ function run_MorsePaperCertificate(R, backend, bits)
     paper_bound(R,"Z*r_star",upper(Z*r_star),1)
     println("SUCCESS: K has one zero in B(z_bar,r2), lying in B(z_bar,r1).")
 
+    milestone("Lemma 2.1: existence and isolation of saddle zero")
+
     # Realness follows from uniqueness and conjugation. z_bar is thin,
     # so it coincides with the real midpoint used by the MATLAB driver.
     r0_ball = checked(z_bar + int(r1)*B)
@@ -183,6 +200,8 @@ function run_MorsePaperCertificate(R, backend, bits)
     upper(DK_upperI) < 0 || error("Could not validate K'(r0)<0 via the Newton disk.")
     println("\n===== Nondegeneracy validation =====")
     paper_bound(R,"K'(r0) (coarse)",upper(DK_upperI),1)
+
+    milestone("Lemma 2.1: realness by symmetry and nondegeneracy check")
 
     # ======================================================================
     # PART 4: VALIDATED ASYMPTOTIC CONSTANTS
@@ -216,6 +235,8 @@ function run_MorsePaperCertificate(R, backend, bits)
     paper_interval("C",CI)
     paper_bound(R,"r0^2*rho (strictly below 225)",upper(squarePrefactorI),1)
     paper_bound(R,"100*rho (strictly below 77)",upper(int(100)*rhoI),1)
+
+    milestone("Theorems 1.2–1.3: constants and endpoint comparisons")
 
     # ======================================================================
     # PART 5: STRICT LOCAL ANGULAR MONOTONICITY
@@ -264,6 +285,8 @@ function run_MorsePaperCertificate(R, backend, bits)
     paper_bound(R,"minimum D2 lower bound",minD2,-1)
     println("SUCCESS: |F| decreases strictly on the local circular arc.")
 
+    milestone("Lemma 2.3: strict local angular monotonicity")
+
     # ======================================================================
     # PART 6: VALIDATED STRICT GLOBAL MAXIMUM ON THE REST OF GAMMA
     # ======================================================================
@@ -286,6 +309,7 @@ function run_MorsePaperCertificate(R, backend, bits)
     arcInfo = arnold_validate_contour_piece(
         :arc,lower(alpha),thetaEndUpper,r0I,saddleLower,
         Integrand_G,D6_Integrand_G,Qfun,options; stats)
+    milestone("Lemma 2.3: outer circular arc inequality")
     vertInfo = arnold_validate_contour_piece(
         :vertical,lower(zeroI),betaEndUpper,r0I,saddleLower,
         Integrand_G,D6_Integrand_G,Qfun,options; stats)
@@ -303,6 +327,8 @@ function run_MorsePaperCertificate(R, backend, bits)
     vertGap = int(saddleLower) - int(vertInfo.maxUpper)
     lower(arcGap) > 0 && lower(vertGap) > 0 ||
         error("Positive outward-rounded contour margins were not certified.")
+
+    milestone("Lemma 2.3: vertical chord inequality and strict contour margins")
 
     println("\n===== BEGIN MORSE PAPER CERTIFICATE =====")
     println("Run completed $(Dates.now(Dates.UTC)) UTC")
@@ -378,7 +404,32 @@ function run_MorsePaperCertificate(R, backend, bits)
     println("Quadratures abandoned for contour refinement = $(stats.refinement_failures[])")
     println("All interval validations succeeded.")
     println("===== END MORSE PAPER CERTIFICATE =====")
-    return nothing
+    # Reporting only: use the same outward decimal formatter as the certificate.
+    enclosure(x) = "[" * paper_decimal(R,lower(x),-1) * ", " * paper_decimal(R,upper(x),1) * "]"
+    bound(x,d) = (d < 0 ? ">= " : "<= ") * paper_decimal(R,x,d)
+    # Widths are upper bounds from the printed outward endpoints, evaluated
+    # exactly as decimal rationals by the comparison reporter.
+    return [
+        "Working precision (bits)" => string(bits),
+        "Saddle r0" => enclosure(r0I),
+        "Newton Y" => bound(upper(Y),1),
+        "Newton Z" => bound(upper(Z),1),
+        "Saddle isolation error" => bound(r1,1),
+        "Phase curvature omega" => enclosure(omegaI),
+        "rho" => enclosure(rhoI),
+        "C" => enclosure(CI),
+        "Arnold limit 4*rho" => enclosure(four*rhoI),
+        "Local angular curvature" => bound(minD2,-1),
+        "Saddle modulus" => bound(saddleLower,-1),
+        "Outer arc maximum" => bound(arcInfo.maxUpper,1),
+        "Vertical chord maximum" => bound(vertInfo.maxUpper,1),
+        "Outer arc margin" => bound(lower(arcGap),-1),
+        "Vertical chord margin" => bound(lower(vertGap),-1),
+        "Accepted contour panels" => string(arcInfo.accepted+vertInfo.accepted),
+        "Accepted quadrature panels" => string(stats.accepted[]),
+        "Bisected quadrature panels" => string(stats.bisected[]),
+        "Proof time (s, approximate)" => @sprintf("%.3f",(time_ns()-proofClock)/1e9)
+    ]
 end
 
 # ==========================================================================
@@ -510,12 +561,13 @@ function paper_decimal(R,endpoint,direction)
     error("Could not format a finite outward decimal endpoint.")
 end
 
-function run_backend(backend,bits)
+function run_backend(backend,bits; progress=stdout, summary=Pair{String,String}[])
     clock = time_ns()
     try
-        with_backend(backend,bits) do R
-            run_MorsePaperCertificate(R,backend,bits)
+        rows = with_backend(backend,bits) do R
+            run_MorsePaperCertificate(R,backend,bits; progress)
         end
+        append!(summary,rows)
         @printf("STATUS PASS %s %d bits (%.3f s including JIT)\n",
                 backend,bits,(time_ns()-clock)/1e9)
         return true
@@ -528,6 +580,8 @@ function run_backend(backend,bits)
     end
 end
 
+include("proof_reporting.jl")
+
 function main(args)
     length(args) <= 2 || error("Usage: run_MorsePaperCertificate.jl [IntervalArithmetic|Arb|both] [bits]")
     choice = isempty(args) ? backend : Symbol(args[1])
@@ -535,21 +589,33 @@ function main(args)
         length(args) == 1 || isempty(args) || error("Set both precisions at the top of the driver.")
         directory = mktempdir(pwd(); prefix="morse-certificates-",cleanup=false)
         ok = true
+        summaries = []
+        progress = stdout
         for (name,bits) in ((:IntervalArithmetic,interval_precision),(:Arb,arb_precision))
             path = joinpath(directory,"$(name)-$(bits).txt")
+            summary = Pair{String,String}[]
+            println("Starting $name ($bits bits); full transcript: $path")
+            flush(stdout)
             passed = open(path,"w") do io
                 redirect_stdio(; stdout=io,stderr=io) do
-                    run_backend(name,bits)
+                    run_backend(name,bits; progress,summary)
                 end
             end
             println("STATUS $(passed ? "PASS" : "FAIL") $name $bits bits | $path")
+            push!(summary,"Proof status" => (passed ? "PASS" : "FAIL"))
+            push!(summaries,("$(name) ($bits bits)",summary))
             ok &= passed
         end
+        report_comparison(summaries; directory)
         return ok
     elseif choice in (:IntervalArithmetic,:Arb)
         bits = length(args) == 2 ? parse(Int,args[2]) :
                choice == :Arb ? arb_precision : interval_precision
-        return run_backend(choice,bits)
+        summary = Pair{String,String}[]
+        passed = run_backend(choice,bits; summary)
+        push!(summary,"Proof status" => (passed ? "PASS" : "FAIL"))
+        report_comparison([("$(choice) ($bits bits)",summary)])
+        return passed
     end
     error("Unknown backend: $choice.")
 end
