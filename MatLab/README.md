@@ -1,6 +1,10 @@
 # Asymptotic Enumeration of Morse Functions on the 2-Sphere
 
-This folder contains the MATLAB code for the computer-assisted proofs of Lemmas 2.1 and 2.3 and the numerical constants in Theorem 1.1. The driver recomputes the certificate from the integral formulas in the paper using INTLAB interval arithmetic.
+This folder contains the MATLAB code for the computer-assisted proofs of Lemmas 2.1 and 2.3 and the numerical constants in Theorem 1.2 (December 5, 2026 manuscript). The driver recomputes the certificate from the integral formulas in the paper using INTLAB interval arithmetic.
+
+The archived November 24 certificate and existing driver use the earlier theorem numbering; the numerical results and supporting lemmas are unchanged. The new fixed-genus comparison (Theorem 1.4 and Corollary 1.3) does not require additional interval calculations.
+
+For browser-based execution, see [Codespaces setup](CODESPACES.md).
 
 ## Reproduce the certificate
 
@@ -29,7 +33,7 @@ The preliminary floating-point Newton iteration supplies the center for the inte
 | Manuscript location | Certificate output |
 | --- | --- |
 | Lemma 2.1 and §4.1 | The Newton center, residual and derivative enclosures, radii-polynomial bounds, isolation radius, and enclosures of the real saddle point and phase curvature. |
-| Theorems 1.1–1.2 and Corollaries 1.1–1.2 | Enclosures of the asymptotic constants and the endpoint comparisons used in the non-asymptotic bound. |
+| Theorems 1.2–1.3 and Corollaries 1.1–1.2 | Enclosures of the asymptotic constants and the endpoint comparisons used in the non-asymptotic bound. |
 | Lemma 2.3 and §4.3, Algorithm 2 | A positive lower bound for the second angular derivative of the squared modulus of G on the local arc. |
 | Lemma 2.3 and §4.3, Algorithm 3 | A lower bound for the saddle modulus, upper bounds on the outer arc and vertical chord, and the resulting two strict margins. |
 

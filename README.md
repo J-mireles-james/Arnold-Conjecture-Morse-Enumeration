@@ -6,7 +6,7 @@ Research code and computational certificate accompanying the paper of the same t
 
 [Project website](https://j-mireles-james.github.io/Arnold-Conjecture-Morse-Enumeration/) (GitHub Pages; source in [`docs/`](docs/)).
 
-[MATLAB implementation](MatLab/) · [Reproduction instructions](MatLab/README.md) · [Proof certificate](Certificate/proof_certificate.txt) · [License](LICENSE)
+[Open in Codespaces](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration?quickstart=1) · [Codespaces setup](MatLab/CODESPACES.md) · [Manuscript files](docs/paper/) · [MATLAB implementation](MatLab/) · [Reproduction instructions](MatLab/README.md) · [Proof certificate](Certificate/proof_certificate.txt) · [License](LICENSE)
 
 ## The enumeration problem
 
@@ -55,6 +55,22 @@ $$
 
 This differs from Arnold's speculative value of $9/4$. The asymptotic also resolves Nicolaescu's conjecture on the form of the enumeration formula. The paper further proves a non-asymptotic upper bound, strengthening Nicolaescu's proposed bound.
 
+### Fixed-genus extension
+
+The December 5, 2026 revision extends the logarithmic asymptotics to closed connected orientable surfaces of any fixed genus. If $g_h(n)$ counts the corresponding geometric equivalence classes, Theorem 1.4 proves
+
+$
+g(n-2h)\le g_h(n)\le g(n),\qquad n\ge 2h.
+$
+
+Corollary 1.3 gives, for fixed $h$,
+
+$
+\log g_h(n)=2n\log n+(\log(4\rho)-2)n+O_h(\log n).
+$
+
+In particular, $\log g_h(n)\sim 2n\log n$. This extension follows by elementary combinatorics from the sphere result; it requires no additional interval computations.
+
 ## Methods
 
 The proof combines Nicolaescu's generating function, expressed as the inverse of an elliptic integral, with Lagrange inversion, Cauchy's coefficient formula and the saddle-point method.
@@ -71,6 +87,8 @@ The computer-assisted component uses interval arithmetic to validate the saddle 
 The reference computation was performed with MATLAB R2023b Update 2, INTLAB 13, on Apple silicon (MACA64).
 
 ### Running the proof
+
+For cloud execution, see the [Codespaces setup guide](MatLab/CODESPACES.md). The repository provides a MATLAB R2023b development container; MATLAB and INTLAB licensing and initialization remain the reader’s responsibility.
 
 Clone or download this repository. Start MATLAB, initialize INTLAB, and set the current folder to the directory [MatLab/](MatLab/). Run:
 
@@ -108,11 +126,13 @@ The certificate is a record of a computation, not a substitute for running the p
 .
 ├── README.md
 ├── LICENSE
-├── docs/                    # Project website
+├── .devcontainer/           # MATLAB Codespaces configuration
+├── docs/                    # Project website and manuscript files
 ├── Certificate/
 │   └── proof_certificate.txt
 └── MatLab/
     ├── README.md
+    ├── CODESPACES.md
     ├── run_MorsePaperCertificate.m
     ├── defineFunctions_ArnoldProblem_vectorized_intval.m
     └── compute_Kz_intval.m
