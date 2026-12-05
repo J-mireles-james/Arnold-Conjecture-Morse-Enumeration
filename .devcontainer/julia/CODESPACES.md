@@ -1,5 +1,7 @@
 # Julia in GitHub Codespaces
 
+[Launch Jupyter proof notebook](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration?quickstart=1&devcontainer_path=.devcontainer%2Fdevcontainer.json) — the Julia Codespace is configured to open `Julia/Run_Morse_Proof.ipynb` automatically. Select **Run All** (Python 3 kernel if prompted). Python is only a launcher for the existing Julia driver; the pinned Julia environment and proof algorithms are unchanged. If the notebook opens as JSON, right-click its tab, select **Reopen Editor With… → Jupyter Notebook**, and then run all cells. The cloud notebook launch has not yet been tested.
+
 Open [a new Codespace](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration) on `main` and select the Julia configuration (the root configuration). The container uses Julia 1.13.4 and instantiates the pinned `Julia/` environment on creation.
 
 From the repository root, in the terminal:
