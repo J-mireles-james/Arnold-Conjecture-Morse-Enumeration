@@ -1,5 +1,7 @@
 # Asymptotic Enumeration of Morse Functions on the 2-Sphere
 
+[Launch Jupyter proof notebook](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration?quickstart=1&devcontainer_path=.devcontainer%2Fdevcontainer.json) — the Julia Codespace is configured to open `Julia/Run_Morse_Proof.ipynb` automatically. Select **Run All** (Python 3 kernel if prompted). Python is only a launcher for the existing Julia driver; the pinned Julia environment and proof algorithms are unchanged. If the notebook opens as JSON, right-click its tab, select **Reopen Editor With… → Jupyter Notebook**, and then run all cells. The cloud notebook launch has not yet been tested.
+
 This Julia translation evaluates the computer-assisted parts of Lemmas 2.1 and 2.3 and the numerical inequalities in Theorems 1.2–1.3 of the December 5, 2026 manuscript by Bishal Dhakal, Michael Epstein, Erik Lundberg, and J.D. Mireles-James.
 
 ## Run from the package root
