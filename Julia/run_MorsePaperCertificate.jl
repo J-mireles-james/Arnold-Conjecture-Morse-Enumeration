@@ -590,21 +590,27 @@ function main(args)
         directory = mktempdir(pwd(); prefix="morse-certificates-",cleanup=false)
         ok = true
         summaries = []
-        progress = stdout
-        for (name,bits) in ((:IntervalArithmetic,interval_precision),(:Arb,arb_precision))
-            path = joinpath(directory,"$(name)-$(bits).txt")
-            summary = Pair{String,String}[]
-            println("Starting $name ($bits bits); full transcript: $path")
-            flush(stdout)
-            passed = open(path,"w") do io
-                redirect_stdio(; stdout=io,stderr=io) do
-                    run_backend(name,bits; progress,summary)
+        # Duplicate the original stdout before redirecting the certificate streams.
+        # The independent handle keeps milestone output visible in terminals/notebooks.
+        progress = open(Libc.dup(Base.RawFD(1)))
+        try
+            for (name,bits) in ((:IntervalArithmetic,interval_precision),(:Arb,arb_precision))
+                path = joinpath(directory,"$(name)-$(bits).txt")
+                summary = Pair{String,String}[]
+                println("Starting $name ($bits bits); full transcript: $path")
+                flush(stdout)
+                passed = open(path,"w") do io
+                    redirect_stdio(; stdout=io,stderr=io) do
+                        run_backend(name,bits; progress,summary)
+                    end
                 end
+                println("STATUS $(passed ? "PASS" : "FAIL") $name $bits bits | $path")
+                push!(summary,"Proof status" => (passed ? "PASS" : "FAIL"))
+                push!(summaries,("$(name) ($bits bits)",summary))
+                ok &= passed
             end
-            println("STATUS $(passed ? "PASS" : "FAIL") $name $bits bits | $path")
-            push!(summary,"Proof status" => (passed ? "PASS" : "FAIL"))
-            push!(summaries,("$(name) ($bits bits)",summary))
-            ok &= passed
+        finally
+            close(progress)
         end
         report_comparison(summaries; directory)
         return ok
