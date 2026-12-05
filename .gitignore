@@ -19,3 +19,7 @@ Thumbs.db
 *.swp
 
 # Keep computational certificates, logs, saved data, and figures trackable.
+
+# Newly generated Julia combined-run transcripts; archived Verification/ files remain trackable.
+/morse-certificates-*/
+/Julia/morse-certificates-*/

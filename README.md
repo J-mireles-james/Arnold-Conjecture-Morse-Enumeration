@@ -6,7 +6,7 @@ Research code and computational certificate accompanying the paper of the same t
 
 [Project website](https://j-mireles-james.github.io/Arnold-Conjecture-Morse-Enumeration/) (GitHub Pages; source in [`docs/`](docs/)).
 
-[Open in Codespaces](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration?quickstart=1) · [Codespaces setup](MatLab/CODESPACES.md) · [Manuscript files](docs/paper/) · [MATLAB implementation](MatLab/) · [Reproduction instructions](MatLab/README.md) · [Proof certificate](Certificate/proof_certificate.txt) · [License](LICENSE)
+[Manuscript (PDF)](docs/paper/morse_enumeration_finalDraft2.pdf) · [Run Julia in Codespaces](https://codespaces.new/J-mireles-james/Arnold-Conjecture-Morse-Enumeration) · [Julia source and guide](Julia/) · [Julia certificates](Verification/Certificates/) · [MATLAB source and guide](MatLab/) · [Original certificate](Certificate/proof_certificate.txt) · [License](LICENSE)
 
 ## The enumeration problem
 
@@ -79,16 +79,33 @@ The computer-assisted component uses interval arithmetic to validate the saddle 
 
 ## Reproducing the computer-assisted proof
 
-### Requirements
+### Julia (supplemental open-source implementation)
+
+The Julia translation uses two established interval arithmetic libraries: [IntervalArithmetic.jl](https://juliaintervals.github.io/IntervalArithmetic.jl/stable/) and [Arb through Arblib.jl](https://kalmarek.github.io/Arblib.jl/stable/). All four tested arithmetic configurations completed the full validation. The enclosure widths differ from the MATLAB/INTLAB reference; the numerical witnesses printed in the manuscript are unchanged.
+
+From the repository root, using Julia 1.13.4:
+
+~~~sh
+julia --startup-file=no --project=Julia -e 'using Pkg; Pkg.instantiate()'
+julia --startup-file=no --threads=1 --project=Julia Julia/run_MorsePaperCertificate.jl both
+~~~
+
+See the [Julia README](Julia/README.md), [Codespaces guide](.devcontainer/julia/CODESPACES.md), [four successful certificates](Verification/Certificates/), [verification handoff](Verification/Julia_Verification_Handoff.md), and [source correspondence](Verification/Source_correspondence.md). The `both` mode runs binary64 IntervalArithmetic and 64-bit Arb and writes distinct transcripts. The pinned Linux environment was verified; the Codespaces deployment remains to be tested.
+
+The Julia implementation was developed entirely using generative AI (OpenAI's ChatGPT), starting from the original MATLAB programs and following a detailed translation and verification memorandum under the supervision of the authors. The AI performed the translation, computational testing, and preparation of the verification documentation. The authors specified the mathematical requirements and approved the necessary deviations from the original implementation. The translated programs were subsequently subjected to an additional AI-assisted source-level audit.
+
+### MATLAB (original manuscript reference)
+
+#### Requirements
 
 - MATLAB
 - [INTLAB](https://www.tuhh.de/ti3/rump/intlab/), installed and initialized separately
 
 The reference computation was performed with MATLAB R2023b Update 2, INTLAB 13, on Apple silicon (MACA64).
 
-### Running the proof
+#### Running the MATLAB proof
 
-For cloud execution, see the [Codespaces setup guide](MatLab/CODESPACES.md). The repository provides a MATLAB R2023b development container; MATLAB and INTLAB licensing and initialization remain the reader’s responsibility.
+For cloud execution choose the MATLAB R2023b configuration; see the [MATLAB Codespaces setup guide](MatLab/CODESPACES.md). MATLAB and INTLAB licensing and initialization remain the reader’s responsibility.
 
 Clone or download this repository. Start MATLAB, initialize INTLAB, and set the current folder to the directory [MatLab/](MatLab/). Run:
 
@@ -126,16 +143,26 @@ The certificate is a record of a computation, not a substitute for running the p
 .
 ├── README.md
 ├── LICENSE
-├── .devcontainer/           # MATLAB Codespaces configuration
-├── docs/                    # Project website and manuscript files
+├── CITATION.cff
+├── .devcontainer/           # Julia (default) and MATLAB configurations
+├── docs/                    # Project website and manuscript PDF
 ├── Certificate/
 │   └── proof_certificate.txt
-└── MatLab/
-    ├── README.md
-    ├── CODESPACES.md
-    ├── run_MorsePaperCertificate.m
-    ├── defineFunctions_ArnoldProblem_vectorized_intval.m
-    └── compute_Kz_intval.m
+├── MatLab/                  # Original reference implementation
+│   ├── README.md
+│   ├── CODESPACES.md
+│   ├── run_MorsePaperCertificate.m
+│   ├── defineFunctions_ArnoldProblem_vectorized_intval.m
+│   └── compute_Kz_intval.m
+├── Julia/                   # AI-translated open-source implementation
+│   ├── README.md
+│   ├── Project.toml
+│   ├── Manifest.toml
+│   ├── run_MorsePaperCertificate.jl
+│   ├── defineFunctions_ArnoldProblem_vectorized_intval.jl
+│   ├── compute_Kz_intval.jl
+│   └── interval_backend.jl
+└── Verification/            # Certificates, execution logs, tests and documentation
 ~~~
 
 ## Citing this work
@@ -145,7 +172,7 @@ If you use these results or this implementation, please cite the accompanying ma
 > Bishal Dhakal, Michael Epstein, Erik Lundberg, and J.D. Mireles-James.
 > *Asymptotic Enumeration of Morse Functions on the 2-Sphere* (2026).
 
-A preprint link and bibliographic identifiers can be added when available.
+[Read the December 5, 2026 manuscript (PDF)](docs/paper/morse_enumeration_finalDraft2.pdf). An arXiv identifier will be added when available.
 
 ## License
 
