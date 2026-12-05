@@ -59,15 +59,15 @@ This differs from Arnold's speculative value of $9/4$. The asymptotic also resol
 
 The December 5, 2026 revision extends the logarithmic asymptotics to closed connected orientable surfaces of any fixed genus. If $g_h(n)$ counts the corresponding geometric equivalence classes, Theorem 1.4 proves
 
-$
+$$
 g(n-2h)\le g_h(n)\le g(n),\qquad n\ge 2h.
-$
+$$
 
 Corollary 1.3 gives, for fixed $h$,
 
-$
+$$
 \log g_h(n)=2n\log n+(\log(4\rho)-2)n+O_h(\log n).
-$
+$$
 
 In particular, $\log g_h(n)\sim 2n\log n$. This extension follows by elementary combinatorics from the sphere result; it requires no additional interval computations.
 
