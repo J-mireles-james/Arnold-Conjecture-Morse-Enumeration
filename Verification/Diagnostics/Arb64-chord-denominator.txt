@@ -1,0 +1,44 @@
+ERROR: LoadError: Nonfinite enclosure in a proof step: nan
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] checked
+    @ /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/interval_backend.jl:46 [inlined]
+  [3] upper(x::Arb)
+    @ Main /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/interval_backend.jl:53
+  [4] arnold_validate_contour_piece(piece::Symbol, tStart::BigFloat, tEnd::BigFloat, r0I::Arb, saddleLower::BigFloat, Integrand::Function, D6_Integrand::var"#defineFunctions_ArnoldProblem_vectorized_intval##6#defineFunctions_ArnoldProblem_vectorized_intval##7", Qfun::var"#Qfun#32"{var"#I#31"{Type{Arb}}}, opts::@NamedTuple{initialPanels::Int64, maxDepth::Int64, maxPanels::Int64, localTol::Arb}; stats::Nothing)
+    @ Main /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/run_MorsePaperCertificate.jl:433
+  [5] arnold_validate_contour_piece(piece::Symbol, tStart::BigFloat, tEnd::BigFloat, r0I::Arb, saddleLower::BigFloat, Integrand::Function, D6_Integrand::Function, Qfun::Function, opts::@NamedTuple{initialPanels::Int64, maxDepth::Int64, maxPanels::Int64, localTol::Arb})
+    @ Main /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/run_MorsePaperCertificate.jl:386
+  [6] (::var"#29#30")(R::Type)
+    @ Main /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/chord.jl:11
+  [7] #with_backend##4
+    @ /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/interval_backend.jl:85 [inlined]
+  [8] setprecision(f::var"#with_backend##4#with_backend##5"{var"#29#30"}, ::Type{Arb}, precision::Int64; base::Int64)
+    @ Arblib /workspace/scratch/a671b97b8383/runtime/clean-depot/packages/Arblib/mUT7x/src/precision.jl:129
+  [9] setprecision
+    @ /workspace/scratch/a671b97b8383/runtime/clean-depot/packages/Arblib/mUT7x/src/precision.jl:123 [inlined]
+ [10] #with_backend##2
+    @ /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/interval_backend.jl:84 [inlined]
+ [11] setprecision(f::var"#with_backend##2#with_backend##3"{var"#29#30", Int64}, ::Type{BigFloat}, prec::Int64; base::Int64)
+    @ Base.MPFR ./mpfr.jl:1214
+ [12] setprecision
+    @ ./mpfr.jl:1213 [inlined]
+ [13] with_backend(f::var"#29#30", backend::Symbol, bits::Int64)
+    @ Main /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/interval_backend.jl:83
+ [14] top-level scope
+    @ /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/chord.jl:2
+ [15] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+ [16] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:344
+ [17] _start()
+    @ Base ./client.jl:577
+in expression starting at /workspace/scratch/a671b97b8383/runtime/chord-diagnostics/chord.jl:2
+vertical: accepted 40 parameter panels
+vertical: accepted 80 parameter panels
+vertical: accepted 120 parameter panels
+Diagnostic chord T in [2.547769616379321018430782058716843607726332266e-01, 3.821654431543231407919416348084595824730058666e-01]
+Diagnostic chord modulus in [1.028006507083773612976074218750000000000000000e+00, 1.070537449792027473449707031250000000000000000e+00]
+Diagnostic G modulus in [8.631908427923917770385742187500000000000000000e-01, 2.110519120469689369201660156250000000000000000e+00]
+Diagnostic full denominator in [-1.291549891825076773786218700679206961012823740e-01, 4.768485306144202070383064651082349882926791906e+00]

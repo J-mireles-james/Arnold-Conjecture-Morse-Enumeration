@@ -1,0 +1,81 @@
+[ Info: CRlibm is shadowing MPFR
+STATUS FAIL IntervalArithmetic 53 bits (26.354 s including JIT)
+Local angular positivity failed on panel 86 of 200.
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] run_MorsePaperCertificate(R::Type, backend::Symbol, bits::Int64)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:252
+  [3] (::var"#run_backend##0#run_backend##1"{Symbol, Int64})(R::Type)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:501
+  [4] with_backend(f::var"#run_backend##0#run_backend##1"{Symbol, Int64}, backend::Symbol, bits::Int64)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/interval_backend.jl:74
+  [5] run_backend(backend::Symbol, bits::Int64)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:500
+  [6] main(args::Vector{String})
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:536
+  [7] top-level scope
+    @ /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:542
+  [8] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+  [9] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:344
+ [10] _start()
+    @ Base ./client.jl:577
+Running the Morse paper certificate driver.
+Julia 1.13.4, x86_64-linux-gnu, Linux; Julia threads = 1
+IntervalArithmetic.jl 1.0.14; Arblib.jl 1.8.1
+QuadGK 2.11.3, preliminary Newton only
+FLINT_jll 301.600.1+0; MPFR 4.2.2
+Backend = IntervalArithmetic; precision = 53 bits; real interval type = IntervalArithmetic.Interval{Float64}
+IA rounding mode = correct
+IA transcendental rounding uses MPFR.
+Checked effective real endpoint and complex exponential precision: 53 bits.
+Floating Newton  1: z = 16.327993331902167, |K| = 8.280e-04
+Floating Newton  2: z = 16.3363556455582, |K| = 2.010e-05
+Floating Newton  3: z = 16.336360859299614, |K| = 1.251e-08
+Floating Newton  4: z = 16.336360859301639, |K| = 4.856e-15
+Floating Newton  5: z = 16.336360859301635, |K| = 6.505e-18
+
+===== Preliminary approximation (NONRIGOROUS) =====
+z                    = 16.336360859301635
+K(z), floating point = 6.50521303491302660e-18
+Exact Newton center: binary64 hex 4030561bbeca5ae0
+
+===== Rigorous evaluation at the Newton center and disk =====
+K(z_bar) in [-4.066382710031454178172580989902545485301522520e-15, 9.287900372721644321213378899903990179256650303e-15]
+K'(z_bar) in [-2.400538644753211995480635110311595781240612268e-03, -2.399558461492497848238647506491361127700656652e-03]
+sup |K''| on the r_star disk <= 3.578219959764521651210400499110164673766121268e-04
+
+===== Newton–Kantorovich validation =====
+Y <= 4.649728761026832033802404858457575620965529506e-12
+Z <= 1.491808995729723141820954879221972078084945679e-01
+1 - 4*Y*Z >= 9.999999999972252195945543462585192173719406128e-01
+Small root upper bound r1 <= 4.649728761030058361308788444916009611508622701e-12
+Uniqueness radius r2 >= 9.999999999999999123964644631712417321978136897e-05
+Contraction bound <= 1.491808995729723343211508418404420694969303440e-05
+p(r_test) <= -4.999962472285199521987789084143116724590072408e-05
+p(3.245e-12) (December manuscript comparison) <= 1.404728761028403791711440029567219866168600872e-12
+Z*r_star <= 1.491808995729723512618097869264488508633803576e-05
+SUCCESS: K has one zero in B(z_bar,r2), lying in B(z_bar,r1).
+
+===== Nondegeneracy validation =====
+K'(r0) (coarse) <= -2.399558461490833381063447760084272886160761118e-03
+
+===== Saddle and constants computed =====
+r0 in [1.633636085929698467111848003696650266647338867e+01, 1.633636085930628567552957974839955568313598633e+01]
+G(r0) in [2.819774954733160199360497699672123417258262634e-01, 2.819774954736786742870435773511417210102081299e-01]
+K'(r0) in [-2.400052290961891474085909692348650423809885979e-03, -2.400052290891069219774811571710415591951459646e-03]
+omega in [5.210158520470839276991781296999306505313143134e-04, 5.210158520634251312630969010797343798913061619e-04]
+rho in [7.698671419281244432397670607315376400947570801e-01, 7.698671419305432861435178892861586064100265503e-01]
+C in [1.897076458270858578813999884005170315504074097e+00, 1.897076458300610335427904828975442796945571899e+00]
+
+===== Validating local angular monotonicity =====
+Validated  20/200 angular panels
+Validated  40/200 angular panels
+Validated  60/200 angular panels
+Validated  80/200 angular panels
+Local panel 86 angular interval in [8.499999999999999222843882762390421703457832336e-02, 8.599999999999999311661724732402944937348365784e-02]
+Local panel 86 angular curvature in [-3.251232930258710074333805550850229337811470032e-04, 2.243377487824622235068616760145232547074556351e-02]
+Integration panels through failure: accepted = 6532; bisected = 4428; branch rejections = 0.
+Process wall time: 41.500 s

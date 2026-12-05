@@ -1,0 +1,23 @@
+# Complex rectangle enclosures
+
+For a center \(c\) and a nonnegative radius \(R\), every \(w\) in the closed disk satisfies \(|\Re(w-c)|\le R\) and \(|\Im(w-c)|\le R\). Thus \(c+R([-1,1]+i[-1,1])\) contains the disk. In the source, all component operations are native outward enclosure operations. An interval center or radius gives the same inclusion for every admissible point center and radius.
+
+## Branch and quadrature
+
+For each dyadic integration panel with midpoint \(c\) and half-width \(h\), the code encloses the derivative neighborhood of radius \(1.001h\) by the rectangle above. The decimal \(1.001\) is rigorously enclosed. The branch test is applied to a rectangular enclosure of the image of the full evaluation neighborhood under \(Q\). A strictly positive lower real part, a strictly positive lower imaginary part, or a strictly negative upper imaginary part suffices to avoid the nonpositive real axis. A failed test sends the panel to the original dyadic bisection.
+
+On that branch, \(Q^{m+1/2}=Q^m\sqrt{Q}\) for nonnegative integer \(m\), by the principal logarithm. This is the expression used for \(u_0\) in the Taylor recurrence. The other recurrence coefficients and the Birkhoff–Young rule are unchanged. The bound at order six on the larger neighborhood bounds the derivative throughout the disk used by the quadrature theorem.
+
+The five complex nodes follow the source formula. Each accepted panel's error disk has radius bounded by the upper endpoint of \((h^7/1890)|D_x^6 f|\). Those upper endpoints are converted as exact stored numbers and summed in interval arithmetic. Multiplying that enclosed sum by the unit-disk rectangle encloses the sum of the error disks. Only accepted panels contribute. The initial dyadic mesh covers \([0,1]\), each rejected panel is replaced by two children sharing an exact, interior binary64 midpoint, and the leaves exhaust the initial partition. The leaf-count identity is an additional consistency check.
+
+## Saddle and contour
+
+The upper bound for \(|K''|\) on the Newton rectangle is valid on the original disk. The radii polynomial, strict interior witness and contraction estimate are for disks centered at the exact binary64 Newton point. The uniqueness conclusion is on the disk of radius \(r_2\). Conjugation makes the unique root real. Projecting the rectangle covering the smaller distance disk onto the real axis then encloses it. No uniqueness claim is made about the corners of the rectangle.
+
+The local angular mesh starts at zero and ends at the upper endpoint of the enclosure of the exact \(0.2\). The outer arc starts at its lower endpoint and ends at the upper endpoint for \(\arccos(-1/r_0)\). The chord ends at the upper endpoint for \(\sqrt{r_0^2-1}\). In each case all adjacent panel boundaries are shared, and endpoints are explicitly retained when forming the grid. The arc image is computed with native complex \(\exp\). The bound for \(|F|\) uses the actual radius \(r_0\) on that parametrized arc, and an enclosure of \(|-1+it|\) on the chord. A positive lower bound on each factor does not force a positive lower endpoint of a rounded ball enclosing their product. With the approved guard, the driver only divides when the actual assembled denominator enclosure has a positive lower endpoint. A trial enclosure containing zero sends the parameter panel to the existing bisection, so it contributes no upper bound. The interval inputs may cover more points than the required contour. Each proof inequality is applied to the required subset. Real symmetry supplies the lower arc and lower chord as in the manuscript.
+
+## Arithmetic validity and reporting
+
+Julia's IntervalArithmetic uses rectangular complex numbers with two decorated real components. Proof steps require both components to be guaranteed, finite, neither NaI nor empty, with decoration \(\mathrm{dac}\) or stronger. A branch-safe candidate with a nonfinite derivative or remainder is rejected. NaI, an empty interval, NG, or a bounded result with a weaker decoration raises an error. Arblib's Acb uses two real balls. It requires finite results and the explicit branch, denominator and positivity checks. It has no IEEE decoration flag.
+
+Arf endpoints or modulus bounds are converted via the library to MPFR BigFloat rounded in the required direction. No decision uses a narrowed Float64 conversion. Decimal report strings are accepted only if a validated read-back lands completely on or outside the stored endpoint. The displayed lower bounds for the two nonlocal margins come from interval subtraction. The certificate closes after every strict inequality and every reported decimal enclosure have passed their respective checks.

@@ -1,0 +1,49 @@
+--- Julia/compute_Kz_intval.jl
++++ diagnostics/compute_Kz_intval.jl
+@@ -28,6 +28,7 @@
+     B = unit_disk_rectangle(Rtype)
+     radiusFactor = point(Rtype,"1.001")
+     Integral = point(Rtype,0)
++    errorTotal = point(Rtype,0)
+     two = point(Rtype,2)
+     tolLower = lower(tol)
+ 
+@@ -113,6 +114,7 @@
+                 # Sum the error endpoints in interval arithmetic.
+                 panelErrors = sum(point.(Rtype,errBound[goodIdx]))
+                 Integral = checked(Integral + sum(panelValues) + panelErrors * B)
++                errorTotal = checked(errorTotal + panelErrors)
+ 
+                 numSteps += length(goodIdx)
+                 numSteps <= maxSteps ||
+@@ -149,6 +151,7 @@
+         error("Invalid accepted integration panel count.")
+     if stats !== nothing
+         stats.calls[] += 1
++        push!(stats.last_errors, upper(errorTotal))
+         stats.accepted[] += numSteps
+         stats.bisected[] += numRejected
+         stats.branch_failures[] += numBranchFailures
+--- Julia/run_MorsePaperCertificate.jl
++++ diagnostics/run_MorsePaperCertificate.jl
+@@ -65,7 +65,7 @@
+ 
+     proofClock = time_ns()
+     stats = (calls=Ref(0),accepted=Ref(0),bisected=Ref(0),
+-             branch_failures=Ref(0),batches=Ref(0),refinement_failures=Ref(0))
++             branch_failures=Ref(0),batches=Ref(0),refinement_failures=Ref(0),last_errors=Any[])
+     tolK = int("1e-16")
+     tolDK = int("1e-6")
+     tolDDK = int("1e-7")
+@@ -248,6 +248,11 @@
+         if dLower <= 0
+             paper_interval("Local panel $k angular interval",thetaI)
+             paper_interval("Local panel $k angular curvature",D2thetaI)
++            for (label,g,e) in zip(("G","G'","G''"),(GI,GpI,GppI),stats.last_errors[end-2:end])
++                paper_interval("Diagnostic real $label",real(g))
++                paper_interval("Diagnostic imag $label",imag(g))
++                paper_bound(R,"Diagnostic summed quadrature remainder for $label",e,1)
++            end
+             println("Integration panels through failure: accepted = $(stats.accepted[]); bisected = $(stats.bisected[]); branch rejections = $(stats.branch_failures[]).")
+             error("Local angular positivity failed on panel $k of $Ntheta.")
+         end

@@ -1,0 +1,9 @@
+[ Info: CRlibm is shadowing MPFR
+Test Summary:              | Pass  Total   Time
+IntervalArithmetic 53 bits |   56     56  16.5s
+Test Summary: | Pass  Total  Time
+Arb 64 bits   |   56     56  7.1s
+Test Summary: | Pass  Total  Time
+Arb 128 bits  |   56     56  0.0s
+Test Summary:               | Pass  Total   Time
+IntervalArithmetic 128 bits |   56     56  10.8s

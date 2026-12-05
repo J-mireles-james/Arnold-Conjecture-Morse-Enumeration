@@ -1,0 +1,116 @@
+STATUS FAIL Arb 64 bits (30.409 s including JIT)
+Nonfinite enclosure in a proof step: nan
+Stacktrace:
+  [1] error(s::String)
+    @ Base ./error.jl:44
+  [2] checked
+    @ /workspace/scratch/a671b97b8383/candidate/Julia/interval_backend.jl:46 [inlined]
+  [3] upper(x::Arb)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/interval_backend.jl:53
+  [4] arnold_validate_contour_piece(piece::Symbol, tStart::BigFloat, tEnd::BigFloat, r0I::Arb, saddleLower::BigFloat, Integrand::Function, D6_Integrand::var"#defineFunctions_ArnoldProblem_vectorized_intval##6#defineFunctions_ArnoldProblem_vectorized_intval##7", Qfun::var"#Qfun#run_MorsePaperCertificate##1"{Arb, Arb, Arb}, opts::@NamedTuple{initialPanels::Int64, maxDepth::Int64, maxPanels::Int64, localTol::Arb}; stats::@NamedTuple{calls::Base.RefValue{Int64}, accepted::Base.RefValue{Int64}, bisected::Base.RefValue{Int64}, branch_failures::Base.RefValue{Int64}, batches::Base.RefValue{Int64}, refinement_failures::Base.RefValue{Int64}})
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:427
+  [5] run_MorsePaperCertificate(R::Type, backend::Symbol, bits::Int64)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:289
+  [6] #run_backend##0
+    @ /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:506 [inlined]
+  [7] #with_backend##4
+    @ /workspace/scratch/a671b97b8383/candidate/Julia/interval_backend.jl:85 [inlined]
+  [8] setprecision(f::var"#with_backend##4#with_backend##5"{var"#run_backend##0#run_backend##1"{Symbol, Int64}}, ::Type{Arb}, precision::Int64; base::Int64)
+    @ Arblib /workspace/scratch/a671b97b8383/runtime/clean-depot/packages/Arblib/mUT7x/src/precision.jl:129
+  [9] setprecision
+    @ /workspace/scratch/a671b97b8383/runtime/clean-depot/packages/Arblib/mUT7x/src/precision.jl:123 [inlined]
+ [10] #with_backend##2
+    @ /workspace/scratch/a671b97b8383/candidate/Julia/interval_backend.jl:84 [inlined]
+ [11] setprecision(f::var"#with_backend##2#with_backend##3"{var"#run_backend##0#run_backend##1"{Symbol, Int64}, Int64}, ::Type{BigFloat}, prec::Int64; base::Int64)
+    @ Base.MPFR ./mpfr.jl:1214
+ [12] setprecision
+    @ ./mpfr.jl:1213 [inlined]
+ [13] with_backend(f::var"#run_backend##0#run_backend##1"{Symbol, Int64}, backend::Symbol, bits::Int64)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/interval_backend.jl:83
+ [14] run_backend(backend::Symbol, bits::Int64)
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:505
+ [15] main(args::Vector{String})
+    @ Main /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:541
+ [16] top-level scope
+    @ /workspace/scratch/a671b97b8383/candidate/Julia/run_MorsePaperCertificate.jl:547
+ [17] include(mod::Module, _path::String)
+    @ Base ./Base.jl:309
+ [18] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:344
+ [19] _start()
+    @ Base ./client.jl:577
+Running the Morse paper certificate driver.
+Julia 1.13.4, x86_64-linux-gnu, Linux; Julia threads = 1
+IntervalArithmetic.jl 1.0.14; Arblib.jl 1.8.1
+QuadGK 2.11.3, preliminary Newton only
+FLINT_jll 301.600.1+0; MPFR 4.2.2
+Backend = Arb; precision = 64 bits; real interval type = Arb
+Checked effective real endpoint and complex exponential precision: 64 bits.
+Floating Newton  1: z = 16.327993331902167, |K| = 8.280e-04
+Floating Newton  2: z = 16.3363556455582, |K| = 2.010e-05
+Floating Newton  3: z = 16.336360859299614, |K| = 1.251e-08
+Floating Newton  4: z = 16.336360859301639, |K| = 4.856e-15
+Floating Newton  5: z = 16.336360859301635, |K| = 6.505e-18
+
+===== Preliminary approximation (NONRIGOROUS) =====
+z                    = 16.336360859301635
+K(z), floating point = 6.50521303491302660e-18
+Exact Newton center: binary64 hex 4030561bbeca5ae0
+
+===== Rigorous evaluation at the Newton center and disk =====
+K(z_bar) in [-4.611909929905621121016484281968496515704974854e-15, 1.009569609812005399816796579236602186853662943e-14]
+K'(z_bar) in [-2.400523645759641289758979732296695352999904571e-03, -2.399573460486067466793515083611776361749434727e-03]
+sup |K''| on the r_star disk <= 3.578333018753670513988395581340268281067551470e-04
+
+===== Newton–Kantorovich validation =====
+Y <= 5.206014172538410746792691881370803854251607193e-12
+Z <= 1.491237866841974987281100109570708411865780363e-01
+1 - 4*Y*Z >= 9.999999999968946376243360274482796512529603206e-01
+Small root upper bound r1 <= 5.206014172542452387288170350602508639442234236e-12
+Uniqueness radius r2 >= 9.999999999999999998790860467794486265979969630e-05
+Contraction bound <= 1.491237866841974987228160550367314640674010207e-05
+p(r_test) <= -4.999962458748738619186857005721649066520839710e-05
+p(3.245e-12) (December manuscript comparison) <= 1.961014172539981024207023178946542292993093665e-12
+Z*r_star <= 1.491237866841974987393596672877920175648291945e-05
+SUCCESS: K has one zero in B(z_bar,r2), lying in B(z_bar,r1).
+
+===== Nondegeneracy validation =====
+K'(r0) (coarse) <= -2.399573460483318112196175504041706361135766201e-03
+
+===== Saddle and constants computed =====
+r0 in [1.633636085929642915715032103207704494707286358e+01, 1.633636085930684118949773875328901340253651142e+01]
+G(r0) in [2.819774954733927087270010242159301583342312369e-01, 2.819774954736032432790326235361177964477974456e-01]
+K'(r0) in [-2.400052290957217846344382027913566535204381580e-03, -2.400052290894366357143645848530588704505817077e-03]
+omega in [5.210158520479211821804519711755221411664251718e-04, 5.210158520622866103500116360600080689380320109e-04]
+rho in [7.698671419285101757555740686900236369183403440e-01, 7.698671419301504991578553871445222966940491460e-01]
+C in [1.897076458272927340750931002322232643564348109e+00, 1.897076458299080798839374162323423433917923830e+00]
+r0^2*rho (strictly below 225) <= 2.054595915952228030731951946563640376552939415e+02
+100*rho (strictly below 77) <= 7.698671419301504992294127305285655893385410309e+01
+
+===== Validating local angular monotonicity =====
+Validated  20/200 angular panels
+Validated  40/200 angular panels
+Validated  60/200 angular panels
+Validated  80/200 angular panels
+Validated 100/200 angular panels
+Validated 120/200 angular panels
+Validated 140/200 angular panels
+Validated 160/200 angular panels
+Validated 180/200 angular panels
+Validated 200/200 angular panels
+alpha (upper enclosure endpoint) <= 2.000000000000000000298155597433513719352049520e-01
+minimum D2 lower bound >= 9.733976232410189791630376800884993926388233376e-03
+SUCCESS: |F| decreases strictly on the local circular arc.
+
+===== Validating nonlocal contour bounds =====
+Saddle modulus lower bound >= 7.698671419285101757555740686900236369183403440e-01
+arc: accepted 40 parameter panels
+arc: accepted 80 parameter panels
+arc: accepted 120 parameter panels
+arc: accepted 160 parameter panels
+arc: validated 172 panels, 44 subdivisions.
+arc maximum upper bound <= 7.698596538975834846496582031250000000000000000e-01
+vertical: accepted 40 parameter panels
+vertical: accepted 80 parameter panels
+vertical: accepted 120 parameter panels
+Process wall time: 51.149 s
