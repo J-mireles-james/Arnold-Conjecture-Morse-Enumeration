@@ -1,24 +1,15 @@
 {
-  "name": "Morse enumeration — MATLAB R2023b",
-  "image": "docker.io/mathworks/matlab:r2023b",
-  "onCreateCommand": "sudo apt-get update && sudo apt-get install --no-install-recommends -y git",
+  "name": "Morse enumeration — Julia 1.13.4",
+  "image": "docker.io/library/julia:1.13.4",
+  "postCreateCommand": "julia --startup-file=no --project=Julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'",
   "customizations": {
     "vscode": {
       "extensions": [
-        "MathWorks.language-matlab"
+        "julialang.language-julia"
       ],
       "settings": {
-        "MATLAB.signIn": true
+        "julia.executablePath": "/usr/local/julia/bin/julia"
       }
-    }
-  },
-  "forwardPorts": [
-    8888
-  ],
-  "portsAttributes": {
-    "8888": {
-      "label": "MATLAB browser desktop",
-      "onAutoForward": "notify"
     }
   },
   "hostRequirements": {
